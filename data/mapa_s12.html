@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7a3e85b2f05728a7ab0e468e280ae914 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_7a3e85b2f05728a7ab0e468e280ae914" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7a3e85b2f05728a7ab0e468e280ae914 = L.map(
+                "map_7a3e85b2f05728a7ab0e468e280ae914",
+                {
+                    center: [0.0, -75.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 3,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d7d51b41c91d20979196e4af311ff5fe = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d7d51b41c91d20979196e4af311ff5fe.addTo(map_7a3e85b2f05728a7ab0e468e280ae914);
+        
+    
+            var marker_42f589d153b014df963e8c0af0093500 = L.marker(
+                [20.6597, -103.3496],
+                {
+}
+            ).addTo(map_7a3e85b2f05728a7ab0e468e280ae914);
+        
+    
+            var icon_7bb72da367681d13a21f414337ee57e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "pink",
+  "iconColor": "white",
+  "icon": "flag-checkered",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f99c558f93c3b61a81310d921686b87d = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d78c09c5e33d8d30166db40c251f593c = $(`<div id="html_d78c09c5e33d8d30166db40c251f593c" style="width: 100.0%; height: 100.0%;">     <div style="width:230px; font-family:Arial; text-align:center;">         <h2 style="margin:0;">Sergio Pérez</h2>         <p style="margin:2px;"><i>Sahara Force India F1 Team</i></p>         <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Sergio_Perez_2016_Malaysia.jpg" width="200">         <p style="margin:4px;">Puntaje total 2016: <b>101 puntos</b></p>         <p style="margin:2px; font-size:11px;">Nació en Guadalajara, México</p>     </div>     </div>`)[0];
+                popup_f99c558f93c3b61a81310d921686b87d.setContent(html_d78c09c5e33d8d30166db40c251f593c);
+            
+        
+
+        marker_42f589d153b014df963e8c0af0093500.bindPopup(popup_f99c558f93c3b61a81310d921686b87d)
+        ;
+
+        
+    
+    
+            marker_42f589d153b014df963e8c0af0093500.bindTooltip(
+                `<div>
+                     Sergio Pérez
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_42f589d153b014df963e8c0af0093500.setIcon(icon_7bb72da367681d13a21f414337ee57e4);
+            
+    
+            var marker_c63222a308ae5f7726b4a7d7ad3bc21b = L.marker(
+                [-23.5505, -46.6333],
+                {
+}
+            ).addTo(map_7a3e85b2f05728a7ab0e468e280ae914);
+        
+    
+            var icon_e5818a5adc59632ea0ca26e4cd5d6394 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "flag-checkered",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c546a68b6eda9e8e51c36838f3a61302 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_9c41186841e9bee256884299ca952ee0 = $(`<div id="html_9c41186841e9bee256884299ca952ee0" style="width: 100.0%; height: 100.0%;">     <div style="width:230px; font-family:Arial; text-align:center;">         <h2 style="margin:0;">Felipe Massa</h2>         <p style="margin:2px;"><i>Williams Martini Racing</i></p>         <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Felipe_Massa_2016_Malaysia.jpg" width="200">         <p style="margin:4px;">Puntaje total 2016: <b>53 puntos</b></p>         <p style="margin:2px; font-size:11px;">Nació en São Paulo, Brasil</p>     </div>     </div>`)[0];
+                popup_c546a68b6eda9e8e51c36838f3a61302.setContent(html_9c41186841e9bee256884299ca952ee0);
+            
+        
+
+        marker_c63222a308ae5f7726b4a7d7ad3bc21b.bindPopup(popup_c546a68b6eda9e8e51c36838f3a61302)
+        ;
+
+        
+    
+    
+            marker_c63222a308ae5f7726b4a7d7ad3bc21b.bindTooltip(
+                `<div>
+                     Felipe Massa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c63222a308ae5f7726b4a7d7ad3bc21b.setIcon(icon_e5818a5adc59632ea0ca26e4cd5d6394);
+            
+</script>
+</html>

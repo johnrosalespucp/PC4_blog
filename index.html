@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>john.py · Blog de John Rosales · Pensamiento Computacional</title>
+<meta name="description" content="Archivo del curso Pensamiento Computacional para Comunicaciones (PUCP, 2026-2): videos, gráficos y el proyecto final Hugo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--gris:#888;--linea:#d6d6d6;--azul:#1F2BFF;--sel:#C9D3FF;--mag:#E64BD8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.45 Inter,system-ui,sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.serif{font-family:Newsreader,Georgia,serif}
+.mono{font-family:'Space Mono',monospace}
+/* navegación */
+nav.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
+nav.top .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--linea);padding:9px 0;font-weight:600}
+nav.top .links{display:flex;flex-wrap:wrap;gap:6px 14px;grid-column:span 2;justify-content:flex-end}
+nav.top .links a{text-decoration:none;color:var(--gris)}
+nav.top .links a:hover,nav.top .links a.on{color:var(--ink)}
+.sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:7px 0;border-bottom:1px solid var(--linea);color:var(--gris)}
+/* hero */
+.hero{padding:38px 0 10px}
+.hero .lbl{color:#555;margin-bottom:8px}
+.hero h1{margin:0;font:500 clamp(40px,6.2vw,80px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.035em}
+.hero h1 sup{font:12px/0 'Space Mono',monospace;letter-spacing:0;vertical-align:3.3em}
+.hero h1 img{display:inline-block;height:.72em;width:auto;vertical-align:-.06em;margin:0 .04em}
+.hero h1 img.graf{height:.56em;border:1px solid #ddd;vertical-align:0}
+.hero .mas{text-align:right;font:500 clamp(40px,6.2vw,80px)/1 'Inter Tight',sans-serif;letter-spacing:-.035em;margin-top:4px}
+.sel{position:relative;height:110px;margin-top:14px}
+.sel i{position:absolute;background:var(--sel)}
+.sel b{position:absolute;width:2px;background:var(--azul)}
+.sel b::after{content:"";position:absolute;left:-8px;width:18px;height:18px;border-radius:50%;background:var(--azul)}
+.sel .b1::after{top:-10px}.sel .b2::after{bottom:-10px}
+.notas{border-top:1px solid var(--ink);margin-top:26px;padding-top:8px;font-size:12px;color:#444;display:flex;flex-wrap:wrap;gap:4px 18px}
+.notas a{text-decoration:none}
+/* secciones */
+section.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;border-top:1px solid var(--ink);padding:18px 0 56px}
+section.sec>.rot{grid-column:span 3;font-weight:600}
+section.sec>.rot .n{display:block;font:11px 'Space Mono',monospace;color:var(--gris);font-weight:400;margin-bottom:4px}
+section.sec>.cont{grid-column:span 9;min-width:0}
+.lead{font:20px/1.35 Newsreader,serif;max-width:720px;margin:0 0 18px}
+.prosa p{font:17px/1.45 Newsreader,serif;max-width:720px;margin:0 0 12px}
+.prosa p+p{text-indent:2em}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.marco{border:1px solid #e2e2e2;padding:10px;background:#fff}
+figcaption{font:10px/1.5 'Space Mono',monospace;color:#777;margin-top:8px}
+.foto{position:relative}
+.foto .tag{position:absolute;left:-10px;bottom:24px;background:var(--mag);color:#fff;font:14px/1.15 Newsreader,serif;padding:6px 9px}
+/* videos */
+.video{position:relative;background:#000;aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.video .sonido{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#111;font:600 12px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.video .sonido:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+/* pc3 */
+.graf{margin-bottom:40px}
+.graf h3{font-size:15px;margin:0 0 4px}
+.graf .ses{font:11px 'Space Mono',monospace;color:var(--gris);margin-bottom:10px}
+.graf .interp{font:16px/1.45 Newsreader,serif;max-width:720px;margin:12px 0 0}
+.mapa{width:100%;height:460px;border:1px solid #e2e2e2}
+/* hugo */
+.hugo-intro{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:20px;align-items:center;margin-bottom:26px}
+.hugo-intro .prosa{grid-column:span 6}
+.hugo-intro img{grid-column:span 3;max-width:220px;justify-self:center}
+.pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:10px 0 34px}
+.pilares div{padding:10px 12px 0 0;border-right:1px solid var(--linea)}
+.pilares div:last-child{border-right:0}
+.pilares b{display:block;font-size:13px;margin-bottom:4px}
+.pilares p{margin:0;font:15px/1.35 Newsreader,serif}
+.paso{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:20px;border-top:1px solid var(--linea);padding:16px 0 30px}
+.paso .meta{grid-column:span 2}
+.paso .num{display:block;font:700 44px/1 Inter,sans-serif;letter-spacing:-.04em}
+.paso .pilar{font:11px 'Space Mono',monospace;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.paso .cuerpo{grid-column:span 7;min-width:0}
+.paso h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.paso .txt p{font:16px/1.45 Newsreader,serif;margin:0 0 10px;max-width:680px}
+.paso .formula{font:14px 'Space Mono',monospace!important;background:#f4f4f4;padding:10px 12px;display:inline-block}
+.paso .ejemplo{border-left:0;background:var(--sel);padding:8px 12px;display:inline-block;font:14px 'Space Mono',monospace!important}
+code{font:12px 'Space Mono',monospace;background:#f2f2f2;padding:1px 4px}
+details{margin:6px 0 12px}
+summary{cursor:pointer;font:11px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:#555;padding:8px 0;min-height:44px;display:flex;align-items:center}
+details pre{margin:0;background:#1e1e1e;color:#e8e8e8;padding:14px;overflow:auto;font:12px/1.5 'Space Mono',monospace;max-height:440px}
+details pre code{background:none;padding:0;color:inherit}
+.salida{margin:0;border:1px solid #e2e2e2;padding:12px;overflow:auto}
+pre.out{margin:0 0 10px;font:12px/1.5 'Space Mono',monospace;white-space:pre-wrap}
+.tabla{overflow-x:auto}
+.tabla table{border-collapse:collapse;font:12px Inter,sans-serif;white-space:nowrap}
+.tabla th,.tabla td{padding:5px 10px;text-align:right}
+.tabla thead th{border-bottom:1px solid #ccc}
+.tabla tbody tr:nth-child(odd){background:#f5f5f5}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.fill{background:var(--ink);color:#fff}
+.btn:hover{background:var(--azul);border-color:var(--azul);color:#fff}
+.app{width:100%;height:760px;border:1px solid #e2e2e2;display:block}
+.colabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.colabs a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);text-decoration:none;margin-right:20px}
+.colabs a:hover{color:var(--azul)}
+footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--gris)}
+@media (max-width:820px){
+  nav.top .fila,.sub{grid-template-columns:1fr 1fr}
+  nav.top .links{grid-column:span 2;justify-content:flex-start}
+  .sub div:nth-child(n+3){display:none}
+  section.sec>.rot,section.sec>.cont{grid-column:span 12}
+  .dos,.colabs{grid-template-columns:1fr}
+  .hugo-intro .prosa,.hugo-intro img{grid-column:span 9}
+  .pilares{grid-template-columns:1fr 1fr}
+  .paso .meta,.paso .cuerpo{grid-column:span 9}
+  .sel{display:none}
+  .app{height:680px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Secciones"><div class="wrap">
+  <div class="fila">
+    <a href="#inicio" style="text-decoration:none">john.py</a>
+    <div>Blog de John Rosales <span style="font-weight:400">(Índice)</span></div>
+    <div class="links">
+      <a href="#presentacion">Presentación</a><a href="#experiencia">Experiencia</a><a href="#graficos">Gráficos</a><a href="#hugo">Proyecto final</a><a href="#colabs">Colabs</a>
+    </div>
+  </div>
+  <div class="sub"><div>Pensamiento Computacional para Comunicaciones</div><div>PUCP · 2026-2</div><div>Lima, Perú</div><div style="text-align:right">noviembre 2026</div></div>
+</div></nav>
+
+<main class="wrap" id="inicio">
+  <header class="hero">
+    <div class="lbl">john.py — blog del curso</div>
+    <h1>Un semestre enamorándome de nuevo del <span style="font-family:'Space Mono',monospace;font-size:.82em;letter-spacing:-.06em">"hola,&nbsp;mundo"</span><sup>1)</sup> <img src="img/helado-de-lucuma.webp" alt=""> limpiando datos<sup>2)</sup> <img class="graf" src="img/s11_pie.png" alt=""> dibujando gráficos<sup>3)</sup> <img class="graf" src="img/hugo_curva.png" alt=""> y armando un pomodoro<sup>4)</sup> <img src="img/hugo-giro.webp" alt="Hugo"></h1>
+    <div class="mas">y más…</div>
+    <div class="sel" aria-hidden="true">
+      <i style="left:0;top:40px;width:56%;height:56px"></i><i style="left:44%;top:0;right:0;height:56px"></i>
+      <b class="b1" style="left:44%;top:-10px;height:50px"></b><b class="b2" style="left:56%;top:56px;height:46px"></b>
+      <img src="img/sombrilla.webp" alt="" style="position:absolute;right:40px;top:50px;width:80px;transform:rotate(8deg)">
+      <img src="img/raspadilla.webp" alt="" style="position:absolute;left:63%;top:58px;width:60px;transform:rotate(-10deg)">
+    </div>
+    <div class="notas mono"><a href="#experiencia">⟨1⟩ PC1, video</a><a href="#experiencia">⟨2⟩ PC2, video</a><a href="#graficos">⟨3⟩ PC3, nube, gráficos y mapa</a><a href="#hugo">⟨4⟩ Proyecto final, Hugo</a></div>
+  </header>
+
+  <section class="sec" id="presentacion">
+    <div class="rot"><span class="n">01</span>Presentación</div>
+    <div class="cont dos">
+      <div class="prosa">
+        <p class="lead">Soy John Rosales, estudiante de Publicidad en la PUCP. Diseño, dirijo proyectos audiovisuales y uso el código como una herramienta más para comunicar.</p>
+        <p>Este blog reúne lo que hice en Pensamiento Computacional para Comunicaciones: los videos de la PC1 y la PC2, los análisis de datos de la PC3 con sus gráficos y su mapa, y el proyecto final, Hugo, un pomodoro que arma su propia playlist.</p>
+        <p>Cada imagen de este blog es una salida original de mis notebooks de Colab; los enlaces a cada uno están al final.</p>
+      </div>
+      <figure class="foto" style="margin:0">
+        <div class="marco"><img src="img/john.jpg" alt="John Rosales"></div>
+        <span class="tag">este soy yo</span>
+        <figcaption>Fig. 1 — John Rosales, Lima.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="experiencia">
+    <div class="rot"><span class="n">02</span>Experiencia</div>
+    <div class="cont prosa">
+      <p class="lead">Para mí este curso fue, más que aprender, recordar.</p>
+      <p>El código y yo ya nos conocíamos de antes, pero hacía tiempo que no nos veíamos. Lo nuevo fue reencontrarlo desde Publicidad: no para construir sistemas, sino para mirar datos, contar algo con ellos y hacerlo visible. Pensamiento Computacional es un curso nuevo en la malla, y se nota que busca justo eso: que quienes venimos de comunicar también sepamos ordenar un problema.</p>
+      <p>Volver a programar con otra mirada me recordó que el código también es lenguaje: hay que decidir qué se dice, en qué orden y para quién. Eso estuvo en cada práctica, desde limpiar un capítulo de <i>El tungsteno</i> hasta Hugo, donde lo técnico está al servicio de una idea de producto: quitarle pasos al usuario.</p>
+      <p>Me llevo esa mezcla, la lógica del código con el criterio de la publicidad, y quiero seguir usándola en proyectos donde los datos y el diseño trabajen juntos.</p>
+      <h3 style="margin:30px 0 10px;font-size:15px">PC1 · video</h3>
+      <div class="video"><video src="media/pc1.mp4" poster="img/pc1_poster.jpg" muted playsinline loop preload="none" aria-label="Video de la PC1"></video><button class="sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <figcaption>PC1 — video de la primera práctica calificada.</figcaption>
+      <h3 style="margin:30px 0 10px;font-size:15px">PC2 · video</h3>
+      <div class="video"><video src="media/pc2.mp4" poster="img/pc2_poster.jpg" muted playsinline loop preload="none" aria-label="Video de la PC2"></video><button class="sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <figcaption>PC2 — video de la segunda práctica calificada.</figcaption>
+    </div>
+  </section>
+
+  <section class="sec" id="graficos">
+    <div class="rot"><span class="n">03</span>Gráficos · PC3</div>
+    <div class="cont">
+      <p class="lead">Tres sesiones, tres maneras de mirar datos: una nube de palabras con un texto literario, gráficos con resultados de fútbol y un mapa interactivo con datos de Fórmula 1.</p>
+
+      <div class="graf">
+        <h3>Nube de palabras · <i>El tungsteno</i>, César Vallejo (cap. 1)</h3>
+        <div class="ses">Semana 10 · wordcloud, matplotlib, re, Counter</div>
+        <div class="marco"><img src="img/s10_nube.png" alt="Nube de palabras del primer capítulo de El tungsteno" loading="lazy"></div>
+        <p class="interp">Pasé todo el texto a minúsculas para que una misma palabra no se cuente dos veces, quité signos de puntuación (incluida la raya de los diálogos), números y separadores, y dejé tildes y ñ porque cambian el significado. Armé las stopwords viendo lo que más se repetía, y sumé verbos comunes y palabras de trato como «usted», «señor» o «míster». Antes de filtrar dominaban «de», «y», «la»; después aparecen los personajes —Marino, Benites, el comisario, los soras— y el tema de la novela: bazar, trabajo, minas, peones, dinero.</p>
+      </div>
+
+      <div class="graf">
+        <h3>Histogramas · Athletic Club de Bilbao, LaLiga 2025-26</h3>
+        <div class="ses">Semana 11 · pandas, numpy, matplotlib</div>
+        <div class="marco"><img src="img/s11_histogramas.png" alt="Histogramas de goles anotados como local y recibidos como visitante" loading="lazy"></div>
+        <p class="interp">Como local el Athletic metió en promedio 1,16 goles por partido: en 14 de 19 partidos hizo un gol o menos. Como visitante recibió en promedio 1,95 goles, y en 12 partidos le metieron 2 o más. El histograma de goles anotados se carga a la izquierda y el de recibidos a la derecha: el equipo anota poco en casa y le meten bastantes goles fuera.</p>
+      </div>
+
+      <div class="dos graf">
+        <div>
+          <h3>Pie chart · resultados como local</h3>
+          <div class="ses">Semana 11</div>
+          <div class="marco"><img src="img/s11_pie.png" alt="Pie chart de partidos ganados, empatados y perdidos como local" loading="lazy"></div>
+          <p class="interp">De 19 partidos en casa ganó 9 (47,4 %), perdió 7 (36,8 %) y empató 3 (15,8 %). Ganar es lo más frecuente, pero no llega a la mitad, y las derrotas casi igualan a las victorias: jugar en su estadio no le ayudó tanto, coherente con lo poco que anota de local.</p>
+        </div>
+        <div>
+          <h3>Barras · amarillas por partido de visita</h3>
+          <div class="ses">Semana 11</div>
+          <div class="marco"><img src="img/s11_barras.png" alt="Barras horizontales del promedio de tarjetas amarillas como visitante" loading="lazy"></div>
+          <p class="interp">Redondeado, todos los equipos quedan con 2 o 3 amarillas por visita. Getafe (3,47) y Vallecano (3,26) son los más amonestados; el Athletic, en rojo, tiene 2,05 y está entre los que menos reciben. Ojo: al redondear se pierden diferencias, como Real Madrid (1,63) y Osasuna (2,47), que salen ambos con 2.</p>
+        </div>
+      </div>
+
+      <div class="graf">
+        <h3>Mapa interactivo · Sergio Pérez y Felipe Massa, temporada 2016</h3>
+        <div class="ses">Semana 12 · pandas, folium · haz clic en los marcadores</div>
+        <iframe class="mapa" src="data/mapa_s12.html" title="Mapa con los lugares de nacimiento de Sergio Pérez y Felipe Massa" loading="lazy"></iframe>
+        <p class="interp">Cada marcador está en la ciudad natal del piloto (Guadalajara y São Paulo). El popup va de lo más importante a lo secundario: el nombre en un título, la escudería en cursiva, la foto con el uniforme del equipo y el puntaje total de 2016 en negrita —101 puntos Pérez, 53 Massa—, que es el dato calculado en la tarea. Los colores del marcador se acercan a los de cada escudería: rosado para Force India y azul para Williams.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hugo">
+    <div class="rot"><span class="n">04</span>Proyecto final · Hugo</div>
+    <div class="cont">
+      <div class="hugo-intro">
+        <div class="prosa">
+          <p class="lead">Un pomodoro es, al final del día, solo un temporizador. Cuando el producto es así de simple, lo que marca la diferencia es cuántos pasos le pide al usuario.</p>
+          <p>Quien estudia con pomodoro suele hacer al menos tres cosas: poner el timer, abrir otra app de música y buscar algo que encaje con el bloque. Hugo lo reduce a uno: eliges la duración, le das play y la playlist ya viene armada para ese bloque, ordenada por energía y con la duración exacta. La música no es el producto; es el agregado que elimina los pasos extra.</p>
+        </div>
+        <img src="img/hugo.webp" alt="Hugo, el perro del proyecto">
+      </div>
+
+      <div class="botones">
+        <a class="btn fill" href="https://hugo-pomodoro.vercel.app" target="_blank" rel="noopener">Abrir Hugo ↗</a>
+        <a class="btn" href="https://colab.research.google.com/drive/1LtrwNRQfC-fRkOGuRONq73T_o5f5vDxm" target="_blank" rel="noopener">Ver el Colab ↗</a>
+      </div>
+
+      <h3 style="margin:24px 0 0;font-size:15px">Pensamiento computacional, aterrizado</h3>
+      <div class="pilares">
+        <div><b>Descomposición</b><p>Tres problemas chicos: medir cada canción, clasificarla y armar la playlist.</p></div>
+        <div><b>Patrones</b><p>Las canciones para concentrarse comparten tempo y volumen parecidos.</p></div>
+        <div><b>Abstracción</b><p>De todo lo que tiene una canción, me quedo con un número: su energía.</p></div>
+        <div><b>Algoritmo</b><p>Con ese número decido foco o descanso, lleno el bloque y ordeno.</p></div>
+      </div>
+
+
+<article class="paso">
+  <div class="meta"><span class="num">01</span><span class="pilar">Abstracción</span></div>
+  <div class="cuerpo">
+    <h3>Los datos: una fila por canción</h3>
+    <div class="txt"><p>De cada canción me quedé solo con lo que sirve para decidir: cuánto dura, su tempo (bpm), su tono, su volumen (rms) y su espectro frecuencial. Ochenta canciones, siete álbumes, una tabla.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code># leemos el archivo y lo guardamos en un dataframe
+df = pd.read_csv(&quot;base_de_datos.csv&quot;)
+
+# mostramos el dataframe (son 80 filas, usa las flechas de abajo para ver más)
+df</code></pre></details>
+    <figure class="salida"><div class="tabla"><table>
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>titulo</th>
+      <th>album</th>
+      <th>archivo</th>
+      <th>duracion_s</th>
+      <th>bpm</th>
+      <th>tono</th>
+      <th>rms</th>
+      <th>brillo_hz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>fa</td>
+      <td>Garúa a las 3 a.m.</td>
+      <td>focus</td>
+      <td>audio/A.mp3</td>
+      <td>137.0</td>
+      <td>83</td>
+      <td>D menor</td>
+      <td>0.1647</td>
+      <td>429</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>fb</td>
+      <td>Ventana empañada</td>
+      <td>focus</td>
+      <td>audio/B.mp3</td>
+      <td>119.9</td>
+      <td>89</td>
+      <td>A menor</td>
+      <td>0.1345</td>
+      <td>660</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>fc</td>
+      <td>Neblina en la Costa Verde</td>
+      <td>focus</td>
+      <td>audio/C.mp3</td>
+      <td>144.9</td>
+      <td>81</td>
+      <td>G menor</td>
+      <td>0.1516</td>
+      <td>980</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>fd</td>
+      <td>Combi de las 7</td>
+      <td>focus</td>
+      <td>audio/D.mp3</td>
+      <td>129.1</td>
+      <td>96</td>
+      <td>F mayor</td>
+      <td>0.2048</td>
+      <td>1400</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>fe</td>
+      <td>Domingo largo</td>
+      <td>focus</td>
+      <td>audio/E.mp3</td>
+      <td>182.3</td>
+      <td>86</td>
+      <td>F mayor</td>
+      <td>0.1359</td>
+      <td>1206</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>75</th>
+      <td>bd</td>
+      <td>la vida en rosa</td>
+      <td>before midnight</td>
+      <td>audio/beforemidnight/d.mp3</td>
+      <td>140.5</td>
+      <td>59</td>
+      <td>C mayor</td>
+      <td>0.2110</td>
+      <td>1276</td>
+    </tr>
+    <tr>
+      <th>76</th>
+      <td>be</td>
+      <td>it's time, goodbye</td>
+      <td>before midnight</td>
+      <td>audio/beforemidnight/e.mp3</td>
+      <td>160.5</td>
+      <td>89</td>
+      <td>D menor</td>
+      <td>0.1448</td>
+      <td>1163</td>
+    </tr>
+    <tr>
+      <th>77</th>
+      <td>bf</td>
+      <td>a story across the time</td>
+      <td>before midnight</td>
+      <td>audio/beforemidnight/f.mp3</td>
+      <td>99.2</td>
+      <td>72</td>
+      <td>F mayor</td>
+      <td>0.2765</td>
+      <td>1428</td>
+    </tr>
+    <tr>
+      <th>78</th>
+      <td>bg</td>
+      <td>tonight is our night</td>
+      <td>before midnight</td>
+      <td>audio/beforemidnight/g.mp3</td>
+      <td>170.8</td>
+      <td>78</td>
+      <td>A mayor</td>
+      <td>0.2573</td>
+      <td>1387</td>
+    </tr>
+    <tr>
+      <th>79</th>
+      <td>bh</td>
+      <td>¡Happy Valentine's Day!</td>
+      <td>before midnight</td>
+      <td>audio/beforemidnight/h.mp3</td>
+      <td>180.0</td>
+      <td>60</td>
+      <td>D menor</td>
+      <td>0.2258</td>
+      <td>1242</td>
+    </tr>
+  </tbody>
+</table></div><figcaption>Salida original · Colab de Hugo, celda 4</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">02</span><span class="pilar">Exploración</span></div>
+  <div class="cuerpo">
+    <h3>Cuánta música hay</h3>
+    <div class="txt"><p>Antes de armar nada, conviene saber con qué se cuenta. Un diccionario de listas resume cada álbum: cuántas canciones tiene, cuántos minutos y qué tan rápido va en promedio. Hay 225 minutos de música en total.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code># armamos un resumen por álbum con un diccionario de listas
+resumen = {&quot;album&quot;: [], &quot;temas&quot;: [], &quot;minutos&quot;: [], &quot;bpm_promedio&quot;: []}
+
+# recorremos cada álbum
+for album in df[&quot;album&quot;].unique():
+    # filtramos solo los temas de ese álbum
+    temas_album = df.loc[df[&quot;album&quot;] == album]
+    resumen[&quot;album&quot;].append(album)
+    resumen[&quot;temas&quot;].append(len(temas_album))
+    resumen[&quot;minutos&quot;].append(round(temas_album[&quot;duracion_s&quot;].sum() / 60, 1))
+    resumen[&quot;bpm_promedio&quot;].append(round(temas_album[&quot;bpm&quot;].mean()))
+
+# convertimos el diccionario en un dataframe
+df_resumen = pd.DataFrame(resumen)
+
+print(f&quot;en total hay {round(df[&#x27;duracion_s&#x27;].sum() / 60)} minutos de música&quot;)
+df_resumen</code></pre></details>
+    <figure class="salida"><pre class="out">en total hay 225 minutos de música</pre><div class="tabla"><table>
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>album</th>
+      <th>temas</th>
+      <th>minutos</th>
+      <th>bpm_promedio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>focus</td>
+      <td>10</td>
+      <td>22.9</td>
+      <td>88</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>revival</td>
+      <td>13</td>
+      <td>37.3</td>
+      <td>88</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>veranito</td>
+      <td>13</td>
+      <td>40.1</td>
+      <td>83</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>atindi</td>
+      <td>12</td>
+      <td>34.4</td>
+      <td>89</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>indi</td>
+      <td>12</td>
+      <td>31.7</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>seulindiv</td>
+      <td>12</td>
+      <td>37.8</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>before midnight</td>
+      <td>8</td>
+      <td>20.8</td>
+      <td>75</td>
+    </tr>
+  </tbody>
+</table></div><figcaption>Salida original · Colab de Hugo, celda 7</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">03</span><span class="pilar">Patrones</span></div>
+  <div class="cuerpo">
+    <h3>Ver los datos</h3>
+    <div class="txt"><p>Los álbumes no duran lo mismo: <i>before midnight</i> y <i>focus</i> rondan los 21–23 minutos, el resto pasa de 30. Y la mayoría de canciones se concentra entre 80 y 100 bpm: es música tranquila, y eso es justo lo que se busca para estudiar.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code># hacemos dos gráficos, uno al lado del otro
+plt.figure(figsize=(12, 4))
+
+# gráfico 1: minutos de música por álbum (barras)
+plt.subplot(1, 2, 1)
+plt.bar(df_resumen[&quot;album&quot;], df_resumen[&quot;minutos&quot;], color=&quot;#82A5E4&quot;, edgecolor=&quot;black&quot;)
+plt.title(&quot;minutos de música por álbum&quot;)
+plt.ylabel(&quot;minutos&quot;)
+plt.xticks(rotation=30)
+
+# gráfico 2: qué tan rápidos son los temas (histograma)
+plt.subplot(1, 2, 2)
+plt.hist(df[&quot;bpm&quot;], bins=12, color=&quot;#F0E280&quot;, edgecolor=&quot;black&quot;)
+plt.title(f&quot;qué tan rápidos son los {len(df)} temas&quot;)
+plt.xlabel(&quot;bpm&quot;)
+plt.ylabel(&quot;temas&quot;)
+
+plt.tight_layout()
+plt.show()</code></pre></details>
+    <figure class="salida"><img src="img/hugo_minutos_bpm.png" alt="Barras de minutos por álbum e histograma de bpm" loading="lazy"><figcaption>Salida original · Colab de Hugo, celda 8</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">04</span><span class="pilar">Abstracción</span></div>
+  <div class="cuerpo">
+    <h3>Energía y ánimo: de muchos datos a dos números</h3>
+    <div class="txt"><p>El tempo se mide en bpm y el volumen en otra escala, así que no se pueden sumar tal cual. Primero cada dato pasa a una escala de 0 a 1 con la normalización mín–máx:</p><p class="formula">valor normalizado = (valor − mínimo) / (máximo − mínimo)</p><p>Con eso salen dos índices. <b>Energía</b> = 0,5 · tempo + 0,5 · volumen: qué tan movida es una canción. <b>Ánimo</b> = 0,6 · espectro + 0,4 · modo (mayor = 1): qué tan alegre suena. Para ordenar la playlist solo se usa la energía; el ánimo queda para una versión futura.</p><p class="ejemplo"><b>Té de muña</b> · 89 bpm → (89 − 59) / (108 − 59) = 0,61 · volumen → 0,23 · energía = 0,5 · 0,61 + 0,5 · 0,23 = <b>0,42</b></p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code># guardamos el mínimo y el máximo de cada columna
+rms_min = df[&quot;rms&quot;].min()
+rms_max = df[&quot;rms&quot;].max()
+bpm_min = df[&quot;bpm&quot;].min()
+bpm_max = df[&quot;bpm&quot;].max()
+brillo_min = df[&quot;brillo_hz&quot;].min()
+brillo_max = df[&quot;brillo_hz&quot;].max()
+
+energias = []
+animos = []
+
+# recorremos cada tema del dataframe
+for i in range(len(df)):
+    tema = df.iloc[i]
+
+    # pasamos cada dato a la escala de 0 a 1
+    rms = (tema[&quot;rms&quot;] - rms_min) / (rms_max - rms_min)
+    bpm = (tema[&quot;bpm&quot;] - bpm_min) / (bpm_max - bpm_min)
+    brillo = (tema[&quot;brillo_hz&quot;] - brillo_min) / (brillo_max - brillo_min)
+
+    # si el tono es mayor vale 1, si es menor vale 0
+    if &quot;mayor&quot; in tema[&quot;tono&quot;]:
+        modo = 1
+    else:
+        modo = 0
+
+    energias.append(round(0.5 * rms + 0.5 * bpm, 2))
+    animos.append(round(0.6 * brillo + 0.4 * modo, 2))
+
+# agregamos las dos columnas nuevas al dataframe
+df[&quot;energia&quot;] = energias
+df[&quot;animo&quot;] = animos
+
+df[[&quot;titulo&quot;, &quot;album&quot;, &quot;bpm&quot;, &quot;rms&quot;, &quot;energia&quot;, &quot;animo&quot;]].head(10)</code></pre></details>
+    <figure class="salida"><div class="tabla"><table>
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>titulo</th>
+      <th>album</th>
+      <th>bpm</th>
+      <th>rms</th>
+      <th>energia</th>
+      <th>animo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Garúa a las 3 a.m.</td>
+      <td>focus</td>
+      <td>83</td>
+      <td>0.1647</td>
+      <td>0.44</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Ventana empañada</td>
+      <td>focus</td>
+      <td>89</td>
+      <td>0.1345</td>
+      <td>0.41</td>
+      <td>0.08</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Neblina en la Costa Verde</td>
+      <td>focus</td>
+      <td>81</td>
+      <td>0.1516</td>
+      <td>0.38</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Combi de las 7</td>
+      <td>focus</td>
+      <td>96</td>
+      <td>0.2048</td>
+      <td>0.68</td>
+      <td>0.73</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Domingo largo</td>
+      <td>focus</td>
+      <td>86</td>
+      <td>0.1359</td>
+      <td>0.39</td>
+      <td>0.67</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Té de muña</td>
+      <td>focus</td>
+      <td>89</td>
+      <td>0.1378</td>
+      <td>0.42</td>
+      <td>0.61</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Bodega de la esquina</td>
+      <td>focus</td>
+      <td>86</td>
+      <td>0.1592</td>
+      <td>0.45</td>
+      <td>0.57</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Malecón al mediodía</td>
+      <td>focus</td>
+      <td>92</td>
+      <td>0.1457</td>
+      <td>0.48</td>
+      <td>0.69</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Nubes sobre Barranco</td>
+      <td>focus</td>
+      <td>86</td>
+      <td>0.1768</td>
+      <td>0.50</td>
+      <td>0.52</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Bajada de Baños</td>
+      <td>focus</td>
+      <td>92</td>
+      <td>0.1743</td>
+      <td>0.55</td>
+      <td>0.53</td>
+    </tr>
+  </tbody>
+</table></div><figcaption>Salida original · Colab de Hugo, celda 12</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">05</span><span class="pilar">Algoritmo</span></div>
+  <div class="cuerpo">
+    <h3>¿Foco o descanso?</h3>
+    <div class="txt"><p>La regla: en cada álbum, el 30 % de canciones con menos energía va al descanso y el resto al foco. Se hace por álbum para que cualquier álbum, solo, tenga música para los dos momentos. Un <code>for</code> recorre las canciones y un <code>if</code> compara su energía con el corte de su álbum, que vive en un diccionario.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code>porcentaje_descanso = 0.30
+
+# primero buscamos el &quot;corte&quot; de energía de cada álbum y lo guardamos en un diccionario
+cortes = {}
+for album in df[&quot;album&quot;].unique():
+    # sacamos las energías del álbum como lista y las ordenamos de menor a mayor
+    energias_album = df.loc[df[&quot;album&quot;] == album][&quot;energia&quot;].tolist()
+    energias_album.sort()
+    # con 10 temas y 30%, el corte está en la posición 3 (el 4.º más tranquilo)
+    posicion = int(len(energias_album) * porcentaje_descanso)
+    cortes[album] = energias_album[posicion]
+
+# luego marcamos cada tema: si está debajo del corte de su álbum, es de descanso
+usos = []
+for i in range(len(df)):
+    tema = df.iloc[i]
+    if tema[&quot;energia&quot;] &lt; cortes[tema[&quot;album&quot;]]:
+        usos.append(&quot;descanso&quot;)
+    else:
+        usos.append(&quot;foco&quot;)
+df[&quot;uso&quot;] = usos
+
+# contamos cuántos quedaron de cada uno por álbum
+for album in df[&quot;album&quot;].unique():
+    temas_album = df.loc[df[&quot;album&quot;] == album]
+    foco = len(temas_album.loc[temas_album[&quot;uso&quot;] == &quot;foco&quot;])
+    descanso = len(temas_album.loc[temas_album[&quot;uso&quot;] == &quot;descanso&quot;])
+    print(f&quot;{album}: {foco} de foco y {descanso} de descanso&quot;)</code></pre></details>
+    <figure class="salida"><pre class="out">focus: 7 de foco y 3 de descanso
+revival: 10 de foco y 3 de descanso
+veranito: 10 de foco y 3 de descanso
+atindi: 9 de foco y 3 de descanso
+indi: 9 de foco y 3 de descanso
+seulindiv: 9 de foco y 3 de descanso
+before midnight: 6 de foco y 2 de descanso</pre><figcaption>Salida original · Colab de Hugo, celda 14</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">06</span><span class="pilar">Algoritmo</span></div>
+  <div class="cuerpo">
+    <h3>Armar la playlist: un problema tipo mochila</h3>
+    <div class="txt"><p>Hay que llenar 25 minutos exactos con canciones que duran distinto. Probar todas las combinaciones es inviable (con 50 canciones son más de mil billones), así que el algoritmo va en dos pasos: mientras falte mucho, agrega canciones una por una; cuando falta poco, busca la que mejor completa lo que queda. Al final ordena por energía: en foco de la más tranquila a la más movida, en descanso al revés. Cada canción es una lista <code>[energía, título, duración]</code>, con la energía primero, para que <code>sort()</code> ordene sin hacer nada más.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code>album_elegido = &quot;todo&quot;     # prueba con &quot;focus&quot;, &quot;indi&quot;, &quot;before midnight&quot;... o &quot;todo&quot;
+uso_elegido = &quot;foco&quot;       # &quot;foco&quot; o &quot;descanso&quot;
+minutos_elegidos = 25      # 25, 5, 50, 10...
+
+objetivo = minutos_elegidos * 60   # lo pasamos a segundos
+ya_sonaron = []                    # todavía no sonó nada
+
+# 1) juntamos los temas que sirven: primero los del uso pedido, después los del otro uso
+#    cada tema es una lista [energia, titulo, duracion]; ponemos la energía primero para poder ordenar con .sort()
+candidatos = []
+otros = []
+for i in range(len(df)):
+    tema = df.iloc[i]
+    if album_elegido == &quot;todo&quot; or tema[&quot;album&quot;] == album_elegido:
+        if tema[&quot;uso&quot;] == uso_elegido:
+            candidatos.append([tema[&quot;energia&quot;], tema[&quot;titulo&quot;], tema[&quot;duracion_s&quot;]])
+        else:
+            otros.append([tema[&quot;energia&quot;], tema[&quot;titulo&quot;], tema[&quot;duracion_s&quot;]])
+
+# si no alcanzan para el tiempo pedido, sumamos los del otro uso
+total_candidatos = 0
+for tema in candidatos:
+    total_candidatos += tema[2]
+if total_candidatos &lt; objetivo:
+    candidatos.extend(otros)
+
+# 2) usamos los que todavía no sonaron; los que ya sonaron solo entran si hacen falta
+nuevos = []
+viejos = []
+for tema in candidatos:
+    if tema[1] in ya_sonaron:
+        viejos.append(tema)
+    else:
+        nuevos.append(tema)
+total_nuevos = 0
+for tema in nuevos:
+    total_nuevos += tema[2]
+candidatos = nuevos
+if total_nuevos &lt; objetivo + 120:   # si los nuevos no alcanzan con holgura, sumamos los que ya sonaron
+    candidatos.extend(viejos)
+
+playlist = []
+total = 0
+
+# 3) mientras sobre bastante espacio (más de 90 s además del tema), metemos el siguiente de la lista
+for tema in candidatos:
+    if total + tema[2] &lt; objetivo - 90:
+        playlist.append(tema)
+        total += tema[2]
+
+# 4) cuando ya falta poco, buscamos el tema que mejor complete lo que falta
+while objetivo - total &gt; 30:
+    falta = objetivo - total
+    mejor = []
+    mejor_diferencia = falta   # si no agregamos nada, la diferencia es lo que falta
+    for tema in candidatos:
+        if tema not in playlist:
+            diferencia = falta - tema[2]
+            if diferencia &lt; 0:
+                diferencia = -diferencia   # nos importa qué tan lejos queda, no si se pasa o le falta
+            if diferencia &lt; mejor_diferencia:
+                mejor = tema
+                mejor_diferencia = diferencia
+    if len(mejor) == 0:
+        break   # ningún tema nuevo mejora, salimos
+    playlist.append(mejor)
+    total += mejor[2]
+
+# 5) ordenamos por energía: en foco de más tranquilo a más movido, en descanso al revés
+playlist.sort()
+if uso_elegido == &quot;descanso&quot;:
+    playlist.reverse()
+
+# 6) si todavía falta (álbum con poca música), repetimos temas, pero nunca uno de los dos últimos
+while objetivo - total &gt; 30:
+    falta = objetivo - total
+    mejor = []
+    mejor_diferencia = falta
+    for tema in candidatos:
+        if tema not in playlist[-2:]:
+            diferencia = falta - tema[2]
+            if diferencia &lt; 0:
+                diferencia = -diferencia
+            if diferencia &lt; mejor_diferencia:
+                mejor = tema
+                mejor_diferencia = diferencia
+    if len(mejor) == 0:
+        break
+    playlist.append(mejor)
+    total += mejor[2]
+
+# mostramos la playlist
+for tema in playlist:
+    print(f&quot;{tema[1]} · {tema[2]} s · energía {tema[0]}&quot;)
+print(f&quot;\nsuma {round(total / 60, 2)} min de {minutos_elegidos} → diferencia {round(total - objetivo)} s&quot;)</code></pre></details>
+    <figure class="salida"><pre class="out">Té de muña · 127.4 s · energía 0.42
+Garúa a las 3 a.m. · 137.0 s · energía 0.44
+Bodega de la esquina · 110.1 s · energía 0.45
+Malecón al mediodía · 128.0 s · energía 0.48
+Nubes sobre Barranco · 126.9 s · energía 0.5
+Bajada de Baños · 166.2 s · energía 0.55
+Café pasado · 128.2 s · energía 0.57
+Reflejo en la vitrina · 113.0 s · energía 0.59
+Radio de la abuela · 133.2 s · energía 0.63
+Combi de las 7 · 129.1 s · energía 0.68
+Lunes con neblina · 197.0 s · energía 0.69
+
+suma 24.94 min de 25 → diferencia -4 s</pre><figcaption>Salida original · Colab de Hugo, celda 16</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">07</span><span class="pilar">Comprobación</span></div>
+  <div class="cuerpo">
+    <h3>La energía sube</h3>
+    <div class="txt"><p>Si el orden funciona, la curva tiene que subir: la playlist arranca suave y va tomando ritmo a medida que uno se mete en la tarea.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code># dibujamos cómo cambia la energía tema a tema
+energias_playlist = []
+for tema in playlist:
+    energias_playlist.append(tema[0])
+
+plt.figure(figsize=(8, 3))
+plt.plot(range(1, len(playlist) + 1), energias_playlist, marker=&quot;o&quot;, color=&quot;#82A5E4&quot;)
+plt.title(f&quot;energía de una playlist de {uso_elegido}&quot;)
+plt.xlabel(&quot;tema&quot;)
+plt.ylabel(&quot;energía (0 a 1)&quot;)
+plt.ylim(0, 1)
+plt.show()</code></pre></details>
+    <figure class="salida"><img src="img/hugo_curva.png" alt="Curva de energía de una playlist de foco" loading="lazy"><figcaption>Salida original · Colab de Hugo, celda 17</figcaption></figure>
+    
+  </div>
+</article>
+<article class="paso">
+  <div class="meta"><span class="num">08</span><span class="pilar">Pruebas</span></div>
+  <div class="cuerpo">
+    <h3>¿Funciona con todos los álbumes?</h3>
+    <div class="txt"><p>Probé los siete álbumes y la mezcla de todos, con bloques de 25/5 y 50/10. Las 32 playlists quedan a menos de 60 segundos del tiempo pedido y ninguna repite canciones seguidas.</p></div>
+    <details><summary>Ver el código de esta celda</summary><pre><code>albumes = [&quot;todo&quot;]
+albumes.extend(df[&quot;album&quot;].unique().tolist())
+bloques = [[&quot;foco&quot;, 25], [&quot;descanso&quot;, 5], [&quot;foco&quot;, 50], [&quot;descanso&quot;, 10]]
+
+# guardamos los resultados en un diccionario de listas
+pruebas = {&quot;album&quot;: [], &quot;bloque&quot;: [], &quot;temas&quot;: [], &quot;diferencia_s&quot;: [], &quot;repeticiones&quot;: [], &quot;seguidos_repetidos&quot;: []}
+
+for album_elegido in albumes:
+    for bloque in bloques:
+        uso_elegido = bloque[0]
+        objetivo = bloque[1] * 60
+        ya_sonaron = []
+
+        # 1) juntamos los temas que sirven: primero los del uso pedido, después los del otro uso
+        #    cada tema es una lista [energia, titulo, duracion]; ponemos la energía primero para poder ordenar con .sort()
+        candidatos = []
+        otros = []
+        for i in range(len(df)):
+            tema = df.iloc[i]
+            if album_elegido == &quot;todo&quot; or tema[&quot;album&quot;] == album_elegido:
+                if tema[&quot;uso&quot;] == uso_elegido:
+                    candidatos.append([tema[&quot;energia&quot;], tema[&quot;titulo&quot;], tema[&quot;duracion_s&quot;]])
+                else:
+                    otros.append([tema[&quot;energia&quot;], tema[&quot;titulo&quot;], tema[&quot;duracion_s&quot;]])
+
+        # si no alcanzan para el tiempo pedido, sumamos los del otro uso
+        total_candidatos = 0
+        for tema in candidatos:
+            total_candidatos += tema[2]
+        if total_candidatos &lt; objetivo:
+            candidatos.extend(otros)
+
+        # 2) usamos los que todavía no sonaron; los que ya sonaron solo entran si hacen falta
+        nuevos = []
+        viejos = []
+        for tema in candidatos:
+            if tema[1] in ya_sonaron:
+                viejos.append(tema)
+            else:
+                nuevos.append(tema)
+        total_nuevos = 0
+        for tema in nuevos:
+            total_nuevos += tema[2]
+        candidatos = nuevos
+        if total_nuevos &lt; objetivo + 120:   # si los nuevos no alcanzan con holgura, sumamos los que ya sonaron
+            candidatos.extend(viejos)
+
+        playlist = []
+        total = 0
+
+        # 3) mientras sobre bastante espacio (más de 90 s además del tema), metemos el siguiente de la lista
+        for tema in candidatos:
+            if total + tema[2] &lt; objetivo - 90:
+                playlist.append(tema)
+                total += tema[2]
+
+        # 4) cuando ya falta poco, buscamos el tema que mejor complete lo que falta
+        while objetivo - total &gt; 30:
+            falta = objetivo - total
+            mejor = []
+            mejor_diferencia = falta   # si no agregamos nada, la diferencia es lo que falta
+            for tema in candidatos:
+                if tema not in playlist:
+                    diferencia = falta - tema[2]
+                    if diferencia &lt; 0:
+                        diferencia = -diferencia   # nos importa qué tan lejos queda, no si se pasa o le falta
+                    if diferencia &lt; mejor_diferencia:
+                        mejor = tema
+                        mejor_diferencia = diferencia
+            if len(mejor) == 0:
+                break   # ningún tema nuevo mejora, salimos
+            playlist.append(mejor)
+            total += mejor[2]
+
+        # 5) ordenamos por energía: en foco de más tranquilo a más movido, en descanso al revés
+        playlist.sort()
+        if uso_elegido == &quot;descanso&quot;:
+            playlist.reverse()
+
+        # 6) si todavía falta (álbum con poca música), repetimos temas, pero nunca uno de los dos últimos
+        while objetivo - total &gt; 30:
+            falta = objetivo - total
+            mejor = []
+            mejor_diferencia = falta
+            for tema in candidatos:
+                if tema not in playlist[-2:]:
+                    diferencia = falta - tema[2]
+                    if diferencia &lt; 0:
+                        diferencia = -diferencia
+                    if diferencia &lt; mejor_diferencia:
+                        mejor = tema
+                        mejor_diferencia = diferencia
+            if len(mejor) == 0:
+                break
+            playlist.append(mejor)
+            total += mejor[2]
+
+        # contamos repeticiones y temas seguidos repetidos
+        titulos = []
+        repeticiones = 0
+        seguidos = 0
+        for posicion in range(len(playlist)):
+            titulo = playlist[posicion][1]
+            if titulo in titulos:
+                repeticiones += 1
+            if posicion &gt; 0 and titulo == playlist[posicion - 1][1]:
+                seguidos += 1
+            titulos.append(titulo)
+
+        pruebas[&quot;album&quot;].append(album_elegido)
+        pruebas[&quot;bloque&quot;].append(f&quot;{uso_elegido} {bloque[1]} min&quot;)
+        pruebas[&quot;temas&quot;].append(len(playlist))
+        pruebas[&quot;diferencia_s&quot;].append(round(total - objetivo))
+        pruebas[&quot;repeticiones&quot;].append(repeticiones)
+        pruebas[&quot;seguidos_repetidos&quot;].append(seguidos)
+
+df_pruebas = pd.DataFrame(pruebas)
+
+# revisamos todas las pruebas
+fallas = 0
+for i in range(len(df_pruebas)):
+    prueba = df_pruebas.iloc[i]
+    if prueba[&quot;diferencia_s&quot;] &gt; 60 or prueba[&quot;diferencia_s&quot;] &lt; -60 or prueba[&quot;seguidos_repetidos&quot;] &gt; 0:
+        fallas += 1
+        print(&quot;revisar:&quot;, prueba[&quot;album&quot;], prueba[&quot;bloque&quot;])
+
+if fallas == 0:
+    print(f&quot;{len(df_pruebas)} playlists: todas a menos de 60 s y sin temas seguidos repetidos ✓&quot;)
+
+df_pruebas</code></pre></details>
+    <figure class="salida"><pre class="out">32 playlists: todas a menos de 60 s y sin temas seguidos repetidos ✓</pre><div class="tabla"><table>
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>album</th>
+      <th>bloque</th>
+      <th>temas</th>
+      <th>diferencia_s</th>
+      <th>repeticiones</th>
+      <th>seguidos_repetidos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>todo</td>
+      <td>foco 25 min</td>
+      <td>11</td>
+      <td>-4</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>todo</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>todo</td>
+      <td>foco 50 min</td>
+      <td>19</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>todo</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>focus</td>
+      <td>foco 25 min</td>
+      <td>11</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>focus</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>focus</td>
+      <td>foco 50 min</td>
+      <td>20</td>
+      <td>-11</td>
+      <td>10</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>focus</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>13</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>revival</td>
+      <td>foco 25 min</td>
+      <td>9</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>revival</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>15</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>revival</td>
+      <td>foco 50 min</td>
+      <td>17</td>
+      <td>10</td>
+      <td>4</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>revival</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>30</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>veranito</td>
+      <td>foco 25 min</td>
+      <td>8</td>
+      <td>14</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>veranito</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>veranito</td>
+      <td>foco 50 min</td>
+      <td>16</td>
+      <td>-17</td>
+      <td>3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>veranito</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>11</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>atindi</td>
+      <td>foco 25 min</td>
+      <td>9</td>
+      <td>-11</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>atindi</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>-6</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>atindi</td>
+      <td>foco 50 min</td>
+      <td>16</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>atindi</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>9</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>indi</td>
+      <td>foco 25 min</td>
+      <td>10</td>
+      <td>12</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>indi</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>-21</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>indi</td>
+      <td>foco 50 min</td>
+      <td>17</td>
+      <td>-11</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>indi</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>-1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>seulindiv</td>
+      <td>foco 25 min</td>
+      <td>8</td>
+      <td>25</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>seulindiv</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>-30</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>seulindiv</td>
+      <td>foco 50 min</td>
+      <td>15</td>
+      <td>-17</td>
+      <td>3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>seulindiv</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>14</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>before midnight</td>
+      <td>foco 25 min</td>
+      <td>9</td>
+      <td>-37</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>before midnight</td>
+      <td>descanso 5 min</td>
+      <td>2</td>
+      <td>54</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>before midnight</td>
+      <td>foco 50 min</td>
+      <td>18</td>
+      <td>46</td>
+      <td>10</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>before midnight</td>
+      <td>descanso 10 min</td>
+      <td>4</td>
+      <td>27</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div><figcaption>Salida original · Colab de Hugo, celda 21</figcaption></figure>
+    
+  </div>
+</article>
+
+      <h3 style="margin:34px 0 10px;font-size:15px">Pruébalo aquí mismo</h3>
+      <iframe class="app" src="https://hugo-pomodoro.vercel.app" title="Hugo, pomodoro con playlist" loading="lazy" allow="autoplay"></iframe>
+      <figcaption>Hugo funcionando dentro del blog. Para la experiencia completa, ábrelo en su propia pestaña.</figcaption>
+    </div>
+  </section>
+
+  <section class="sec" id="colabs">
+    <div class="rot"><span class="n">05</span>Colabs</div>
+    <div class="cont">
+      <p class="lead">Todo lo que aparece en este blog sale de estos notebooks.</p>
+      <div class="colabs mono">
+        <a href="https://colab.research.google.com/drive/1Bnl-vx7BzLQeRcEXfxXqrH6mYxBE-SWY" target="_blank" rel="noopener"><span>S10 · Nube de palabras, <i>El tungsteno</i></span><span>↗</span></a>
+        <a href="https://colab.research.google.com/drive/1AAMiWypIJUDhgzlkLD5cgJQYVo2xmUD8" target="_blank" rel="noopener"><span>S11 · Gráficos, Athletic Club</span><span>↗</span></a>
+        <a href="https://colab.research.google.com/drive/1Ud_7dVP4iOdfWpeBA6NTQGoOyQ4jfz1X" target="_blank" rel="noopener"><span>S12 · Mapa, Pérez y Massa</span><span>↗</span></a>
+        <a href="https://colab.research.google.com/drive/1LtrwNRQfC-fRkOGuRONq73T_o5f5vDxm" target="_blank" rel="noopener"><span>Proyecto final · Hugo</span><span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono"><span>john.py · John Rosales</span><span>Pensamiento Computacional para Comunicaciones · PUCP 2026-2</span></footer>
+</main>
+
+<script>
+// videos: arrancan solos y en silencio cuando aparecen en pantalla, se pausan al salir; solo uno suena a la vez
+const vids = [...document.querySelectorAll('.video')];
+function silenciarOtros(actual){
+  vids.forEach(v=>{ if(v!==actual){ const el=v.querySelector('video'), b=v.querySelector('.sonido'); el.muted=true; b.textContent='Activar sonido'; b.setAttribute('aria-pressed','false'); } });
+}
+vids.forEach(v=>{
+  const el=v.querySelector('video'), b=v.querySelector('.sonido');
+  b.addEventListener('click',()=>{
+    if(el.muted){ silenciarOtros(v); el.muted=false; el.play().catch(()=>{}); b.textContent='Silenciar'; b.setAttribute('aria-pressed','true'); }
+    else{ el.muted=true; b.textContent='Activar sonido'; b.setAttribute('aria-pressed','false'); }
+  });
+});
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  const el=e.target;
+  if(e.isIntersecting){ el.preload='auto'; el.play().catch(()=>{}); }
+  else el.pause();
+}),{threshold:.5});
+vids.forEach(v=>io.observe(v.querySelector('video')));
+// resalta en el menú la sección visible
+const links=[...document.querySelectorAll('nav.top .links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section.sec').forEach(s=>so.observe(s));
+</script>
+</body>
+</html>
