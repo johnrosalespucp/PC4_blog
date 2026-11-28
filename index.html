@@ -65,11 +65,9 @@ section.sec>.cont{grid-column:span 9;min-width:0}
 figcaption{font:10px/1.5 'Space Mono',monospace;color:#777;margin-top:8px}
 .foto{position:relative}
 .foto .tag{position:absolute;left:-10px;bottom:24px;background:var(--mag);color:#fff;font:14px/1.15 Newsreader,serif;padding:6px 9px}
-/* videos: reproductor propio, sin anuncios; botón para activar el sonido */
+/* videos: reproductor del navegador (play, pausa, adelantar, volumen), sin anuncios */
 .video{position:relative;background:#000;aspect-ratio:16/9}
 .video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
-.video .sonido{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#111;font:600 12px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
-.video .sonido:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 /* gráficos de la PC3: imagen, sesión e interpretación */
 .graf{margin-bottom:40px}
 .graf h3{font-size:15px;margin:0 0 4px}
@@ -158,8 +156,8 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
     <div class="rot"><span class="n">01</span>Presentación</div>
     <div class="cont dos">
       <div class="prosa">
-        <p class="lead">Soy John Rosales, estudiante de Publicidad en la PUCP. Diseño, dirijo proyectos audiovisuales y uso el código como una herramienta más para comunicar.</p>
-        <p>Este blog reúne lo que hice en Pensamiento Computacional para Comunicaciones: los videos de la PC1 y la PC2, los análisis de datos de la PC3 con sus gráficos y su mapa, y el proyecto final, Hugo, un pomodoro que arma su propia playlist.</p>
+        <p class="lead">Mi nombre es John Rosales, estudiante de Publicidad en la PUCP. Diseño, dirijo proyectos audiovisuales y potencio mi trabajo con código y UX/UI.</p>
+        <p>Este blog reúne lo que desarrollé en Pensamiento Computacional para Comunicaciones: los videos de la PC1 y la PC2, los análisis de datos de la PC3 con sus gráficos y su mapa, y el proyecto final, Hugo, un pomodoro que arma su propia playlist.</p>
         <p>Cada imagen de este blog es una salida original de mis notebooks de Colab; los enlaces a cada uno están al final.</p>
       </div>
       <figure class="foto" style="margin:0">
@@ -174,15 +172,16 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
   <section class="sec" id="experiencia">
     <div class="rot"><span class="n">02</span>Experiencia</div>
     <div class="cont prosa">
-      <p class="lead">Para mí este curso fue, más que aprender, recordar.</p>
-      <p>El código y yo ya nos conocíamos de antes, pero hacía tiempo que no nos veíamos. Lo nuevo fue reencontrarlo desde Publicidad: no para construir sistemas, sino para mirar datos, contar algo con ellos y hacerlo visible. Pensamiento Computacional es un curso nuevo en la malla, y se nota que busca justo eso: que quienes venimos de comunicar también sepamos ordenar un problema.</p>
-      <p>Volver a programar con otra mirada me recordó que el código también es lenguaje: hay que decidir qué se dice, en qué orden y para quién. Eso estuvo en cada práctica, desde limpiar un capítulo de <i>El tungsteno</i> hasta Hugo, donde lo técnico está al servicio de una idea de producto: quitarle pasos al usuario.</p>
-      <p>Me llevo esa mezcla, la lógica del código con el criterio de la publicidad, y quiero seguir usándola en proyectos donde los datos y el diseño trabajen juntos.</p>
+      <p class="lead">Pensamiento Computacional me dio algo que en Publicidad no siempre está a la mano: un método para ordenar un problema antes de resolverlo.</p>
+      <p>Fue interesante volver a la base de Python desde otro lugar. Ya no se trataba solo de que el código funcione, sino de usarlo para leer datos, encontrar patrones y convertirlos en algo que se entienda a primera vista: una nube de palabras, un gráfico, un mapa.</p>
+      <p>Cada práctica sumó una capa: limpiar un texto literario, interpretar resultados deportivos, ubicar datos en un mapa. El proyecto final juntó todo en un producto concreto, Hugo, donde la lógica está al servicio de la experiencia del usuario.</p>
+      <p>Fue igual de interesante verlo desde afuera: observar cómo personas que buscarán un lugar en el marketing, la publicidad o el audiovisual nacional abordan la programación, incluso la más básica, y cómo reaccionan ante ella.</p>
+      <p>Me llevo algo que ya sabía, pero que pude ver más a detalle: hoy el arte y el software van de la mano más que nunca. Se complementan, y moverse con soltura entre ambos mundos permite ir un paso adelante y abrir puertas más grandes.</p>
       <h3 style="margin:30px 0 10px;font-size:15px">PC1 · video</h3>
-      <div class="video"><video src="media/pc1.mp4" poster="img/pc1_poster.jpg" muted playsinline loop preload="none" aria-label="Video de la PC1"></video><button class="sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <div class="video"><video src="media/pc1.mp4" poster="img/pc1_poster.jpg" controls muted playsinline preload="none" aria-label="Video de la PC1"></video></div>
       <figcaption>PC1 — video de la primera práctica calificada.</figcaption>
       <h3 style="margin:30px 0 10px;font-size:15px">PC2 · video</h3>
-      <div class="video"><video src="media/pc2.mp4" poster="img/pc2_poster.jpg" muted playsinline loop preload="none" aria-label="Video de la PC2"></video><button class="sonido" type="button" aria-pressed="false">Activar sonido</button></div>
+      <div class="video"><video src="media/pc2.mp4" poster="img/pc2_poster.jpg" controls muted playsinline preload="none" aria-label="Video de la PC2"></video></div>
       <figcaption>PC2 — video de la segunda práctica calificada.</figcaption>
     </div>
   </section>
@@ -1340,27 +1339,19 @@ df_pruebas</code></pre></details>
 
 <!-- ===== JAVASCRIPT ===== -->
 <script>
-// videos: arrancan solos y en silencio cuando aparecen en pantalla, se pausan al salir; solo uno suena a la vez
-const vids = [...document.querySelectorAll('.video')];
-// silencia todos los videos menos el que se está escuchando
-function silenciarOtros(actual){
-  vids.forEach(v=>{ if(v!==actual){ const el=v.querySelector('video'), b=v.querySelector('.sonido'); el.muted=true; b.textContent='Activar sonido'; b.setAttribute('aria-pressed','false'); } });
-}
-// botón de sonido: si estaba en silencio lo activa (y silencia a los demás); si no, lo silencia
-vids.forEach(v=>{
-  const el=v.querySelector('video'), b=v.querySelector('.sonido');
-  b.addEventListener('click',()=>{
-    if(el.muted){ silenciarOtros(v); el.muted=false; el.play().catch(()=>{}); b.textContent='Silenciar'; b.setAttribute('aria-pressed','true'); }
-    else{ el.muted=true; b.textContent='Activar sonido'; b.setAttribute('aria-pressed','false'); }
-  });
-});
-// IntersectionObserver avisa cuando un video entra o sale de la pantalla: entra = play, sale = pausa
-const io = new IntersectionObserver(es=>es.forEach(e=>{
-  const el=e.target;
-  if(e.isIntersecting){ el.preload='auto'; el.play().catch(()=>{}); }
-  else el.pause();
+// videos: arrancan solos y en silencio cuando aparecen en pantalla y se pausan al salir
+const vids=[...document.querySelectorAll('.video video')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting && !e.target.dataset.tocado) e.target.play().catch(()=>{});   // si la persona ya lo manejó, no lo forzamos
+  if(!e.isIntersecting && !e.target.paused){ e.target.dataset.auto='1'; e.target.pause(); setTimeout(()=>e.target.dataset.auto='',0); }   // pausa automática, no cuenta como elección de la persona
 }),{threshold:.5});
-vids.forEach(v=>io.observe(v.querySelector('video')));
+vids.forEach(v=>{
+  io.observe(v);
+  // si la persona pausa, adelanta o sube el volumen, respetamos lo que eligió
+  ['seeking','pause'].forEach(ev=>v.addEventListener(ev,()=>{ if(!document.hidden && v.dataset.auto!=='1') v.dataset.tocado='1'; }));
+  // solo un video con sonido a la vez: si uno suena, los demás se silencian
+  v.addEventListener('volumechange',()=>{ if(!v.muted) vids.forEach(o=>{ if(o!==v) o.muted=true; }); });
+});
 // resalta en el menú la sección visible
 const links=[...document.querySelectorAll('nav.top .links a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-40% 0px -55% 0px'});
