@@ -1,30 +1,42 @@
 <!doctype html>
+<!--
+  john.py · Blog de John Rosales
+  Blog del curso Pensamiento Computacional para Comunicaciones (PUCP, 2026-2) · PC4
+
+  Es una página estática: un solo archivo HTML con sus estilos (CSS) y un poco de JavaScript.
+  Las imágenes, tablas y el mapa son salidas originales de mis notebooks de Colab.
+  Estructura (igual a la base del curso): Presentación · Experiencia (con los videos) · Gráficos · Proyecto final · Colabs
+-->
 <html lang="es">
 <head>
+<!-- configuración básica: tildes y ñ (utf-8) y que se adapte al celular -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>john.py · Blog de John Rosales · Pensamiento Computacional</title>
 <meta name="description" content="Archivo del curso Pensamiento Computacional para Comunicaciones (PUCP, 2026-2): videos, gráficos y el proyecto final Hugo.">
+<!-- tipografías de Google Fonts: Inter (texto), Inter Tight (titular), Newsreader (serif) y Space Mono (código) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
+/* ===== ESTILOS =====
+   :root guarda los colores en variables para usarlos en todo el blog */
 :root{--ink:#111;--gris:#888;--linea:#d6d6d6;--azul:#1F2BFF;--sel:#C9D3FF;--mag:#E64BD8}
+/* reglas generales: tamaños que incluyen el borde, scroll suave y fuente base */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-padding-top:70px}
 body{margin:0;background:#fff;color:var(--ink);font:13px/1.45 Inter,system-ui,sans-serif}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
-.serif{font-family:Newsreader,Georgia,serif}
 .mono{font-family:'Space Mono',monospace}
-/* navegación */
+/* navegación: el menú se queda fijo arriba (sticky) mientras bajas */
 nav.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
 nav.top .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--linea);padding:9px 0;font-weight:600}
 nav.top .links{display:flex;flex-wrap:wrap;gap:6px 14px;grid-column:span 2;justify-content:flex-end}
 nav.top .links a{text-decoration:none;color:var(--gris)}
 nav.top .links a:hover,nav.top .links a.on{color:var(--ink)}
 .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:7px 0;border-bottom:1px solid var(--linea);color:var(--gris)}
-/* hero */
+/* portada (hero): titular grande con imágenes dentro del texto y la "selección" azul de fondo */
 .hero{padding:38px 0 10px}
 .hero .lbl{color:#555;margin-bottom:8px}
 .hero h1{margin:0;font:500 clamp(40px,6.2vw,80px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.035em}
@@ -32,14 +44,15 @@ nav.top .links a:hover,nav.top .links a.on{color:var(--ink)}
 .hero h1 img{display:inline-block;height:.72em;width:auto;vertical-align:-.06em;margin:0 .04em}
 .hero h1 img.graf{height:.56em;border:1px solid #ddd;vertical-align:0}
 .hero .mas{text-align:right;font:500 clamp(40px,6.2vw,80px)/1 'Inter Tight',sans-serif;letter-spacing:-.035em;margin-top:4px}
-.sel{position:relative;height:110px;margin-top:14px}
-.sel i{position:absolute;background:var(--sel)}
-.sel b{position:absolute;width:2px;background:var(--azul)}
-.sel b::after{content:"";position:absolute;left:-8px;width:18px;height:18px;border-radius:50%;background:var(--azul)}
-.sel .b1::after{top:-10px}.sel .b2::after{bottom:-10px}
+.hero mark{background:var(--sel);color:inherit}
+/* manijas de la selección: una línea azul con un punto, al inicio (arriba) y al final (abajo) */
+.cur{position:relative;display:inline-block;width:0;height:.9em;vertical-align:-.12em}
+.cur::before{content:"";position:absolute;left:-1px;top:0;width:3px;height:100%;background:var(--azul)}
+.cur::after{content:"";position:absolute;left:-8px;width:17px;height:17px;border-radius:50%;background:var(--azul)}
+.ini::after{top:-14px}.fin::after{bottom:-14px}
 .notas{border-top:1px solid var(--ink);margin-top:26px;padding-top:8px;font-size:12px;color:#444;display:flex;flex-wrap:wrap;gap:4px 18px}
 .notas a{text-decoration:none}
-/* secciones */
+/* secciones: grilla de 12 columnas, 3 para el título de la sección y 9 para el contenido */
 section.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;border-top:1px solid var(--ink);padding:18px 0 56px}
 section.sec>.rot{grid-column:span 3;font-weight:600}
 section.sec>.rot .n{display:block;font:11px 'Space Mono',monospace;color:var(--gris);font-weight:400;margin-bottom:4px}
@@ -52,18 +65,18 @@ section.sec>.cont{grid-column:span 9;min-width:0}
 figcaption{font:10px/1.5 'Space Mono',monospace;color:#777;margin-top:8px}
 .foto{position:relative}
 .foto .tag{position:absolute;left:-10px;bottom:24px;background:var(--mag);color:#fff;font:14px/1.15 Newsreader,serif;padding:6px 9px}
-/* videos */
+/* videos: reproductor propio, sin anuncios; botón para activar el sonido */
 .video{position:relative;background:#000;aspect-ratio:16/9}
 .video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .video .sonido{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#111;font:600 12px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
 .video .sonido:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
-/* pc3 */
+/* gráficos de la PC3: imagen, sesión e interpretación */
 .graf{margin-bottom:40px}
 .graf h3{font-size:15px;margin:0 0 4px}
 .graf .ses{font:11px 'Space Mono',monospace;color:var(--gris);margin-bottom:10px}
 .graf .interp{font:16px/1.45 Newsreader,serif;max-width:720px;margin:12px 0 0}
 .mapa{width:100%;height:460px;border:1px solid #e2e2e2}
-/* hugo */
+/* proyecto final: los cuatro pilares y los pasos del algoritmo con su código y salida */
 .hugo-intro{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:20px;align-items:center;margin-bottom:26px}
 .hugo-intro .prosa{grid-column:span 6}
 .hugo-intro img{grid-column:span 3;max-width:220px;justify-self:center}
@@ -80,7 +93,7 @@ figcaption{font:10px/1.5 'Space Mono',monospace;color:#777;margin-top:8px}
 .paso h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
 .paso .txt p{font:16px/1.45 Newsreader,serif;margin:0 0 10px;max-width:680px}
 .paso .formula{font:14px 'Space Mono',monospace!important;background:#f4f4f4;padding:10px 12px;display:inline-block}
-.paso .ejemplo{border-left:0;background:var(--sel);padding:8px 12px;display:inline-block;font:14px 'Space Mono',monospace!important}
+.paso .ejemplo{background:var(--sel);padding:8px 12px;display:inline-block;font:14px 'Space Mono',monospace!important}
 code{font:12px 'Space Mono',monospace;background:#f2f2f2;padding:1px 4px}
 details{margin:6px 0 12px}
 summary{cursor:pointer;font:11px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:#555;padding:8px 0;min-height:44px;display:flex;align-items:center}
@@ -102,7 +115,9 @@ pre.out{margin:0 0 10px;font:12px/1.5 'Space Mono',monospace;white-space:pre-wra
 .colabs a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);text-decoration:none;margin-right:20px}
 .colabs a:hover{color:var(--azul)}
 footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--gris)}
+/* en pantallas chicas (celular) todo pasa a una sola columna */
 @media (max-width:820px){
+  .hero h1 sup{vertical-align:1.7em}
   nav.top .fila,.sub{grid-template-columns:1fr 1fr}
   nav.top .links{grid-column:span 2;justify-content:flex-start}
   .sub div:nth-child(n+3){display:none}
@@ -111,13 +126,12 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
   .hugo-intro .prosa,.hugo-intro img{grid-column:span 9}
   .pilares{grid-template-columns:1fr 1fr}
   .paso .meta,.paso .cuerpo{grid-column:span 9}
-  .sel{display:none}
   .app{height:680px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<!-- ===== MENÚ ===== cada enlace lleva a una sección con su id (#presentacion, #experiencia...) -->
 <nav class="top" aria-label="Secciones"><div class="wrap">
   <div class="fila">
     <a href="#inicio" style="text-decoration:none">john.py</a>
@@ -130,19 +144,16 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
 </div></nav>
 
 <main class="wrap" id="inicio">
+  <!-- ===== PORTADA ===== -->
   <header class="hero">
     <div class="lbl">john.py — blog del curso</div>
-    <h1>Un semestre enamorándome de nuevo del <span style="font-family:'Space Mono',monospace;font-size:.82em;letter-spacing:-.06em">"hola,&nbsp;mundo"</span><sup>1)</sup> <img src="img/helado-de-lucuma.webp" alt=""> limpiando datos<sup>2)</sup> <img class="graf" src="img/s11_pie.png" alt=""> dibujando gráficos<sup>3)</sup> <img class="graf" src="img/hugo_curva.png" alt=""> y armando un pomodoro<sup>4)</sup> <img src="img/hugo-giro.webp" alt="Hugo"></h1>
+    <h1>Un semestre <mark><i class="cur ini" aria-hidden="true"></i>enamorándome de nuevo<i class="cur fin" aria-hidden="true"></i></mark> del <span style="font-family:'Space Mono',monospace;font-size:.82em;letter-spacing:-.06em">"hola,&nbsp;mundo"</span><sup>1)</sup> <img src="img/helado-de-lucuma.webp" alt=""> limpiando datos<sup>2)</sup> <img class="graf" src="img/s11_pie.png" alt=""> dibujando gráficos<sup>3)</sup> <img class="graf" src="img/hugo_curva.png" alt=""> y armando un pomodoro<sup>4)</sup> <img src="img/hugo-giro.webp" alt="Hugo"></h1>
     <div class="mas">y más…</div>
-    <div class="sel" aria-hidden="true">
-      <i style="left:0;top:40px;width:56%;height:56px"></i><i style="left:44%;top:0;right:0;height:56px"></i>
-      <b class="b1" style="left:44%;top:-10px;height:50px"></b><b class="b2" style="left:56%;top:56px;height:46px"></b>
-      <img src="img/sombrilla.webp" alt="" style="position:absolute;right:40px;top:50px;width:80px;transform:rotate(8deg)">
-      <img src="img/raspadilla.webp" alt="" style="position:absolute;left:63%;top:58px;width:60px;transform:rotate(-10deg)">
-    </div>
+    <!-- notas al pie: cada número del titular lleva a su sección -->
     <div class="notas mono"><a href="#experiencia">⟨1⟩ PC1, video</a><a href="#experiencia">⟨2⟩ PC2, video</a><a href="#graficos">⟨3⟩ PC3, nube, gráficos y mapa</a><a href="#hugo">⟨4⟩ Proyecto final, Hugo</a></div>
   </header>
 
+  <!-- ===== 01 · PRESENTACIÓN ===== quién soy y de qué trata el blog, con mi foto -->
   <section class="sec" id="presentacion">
     <div class="rot"><span class="n">01</span>Presentación</div>
     <div class="cont dos">
@@ -159,6 +170,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
     </div>
   </section>
 
+  <!-- ===== 02 · EXPERIENCIA ===== cómo me fue en el curso + los videos de la PC1 y la PC2 -->
   <section class="sec" id="experiencia">
     <div class="rot"><span class="n">02</span>Experiencia</div>
     <div class="cont prosa">
@@ -175,6 +187,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
     </div>
   </section>
 
+  <!-- ===== 03 · GRÁFICOS (PC3) ===== S10 nube de palabras · S11 histogramas, pie y barras · S12 mapa con folium -->
   <section class="sec" id="graficos">
     <div class="rot"><span class="n">03</span>Gráficos · PC3</div>
     <div class="cont">
@@ -212,12 +225,14 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
       <div class="graf">
         <h3>Mapa interactivo · Sergio Pérez y Felipe Massa, temporada 2016</h3>
         <div class="ses">Semana 12 · pandas, folium · haz clic en los marcadores</div>
+        <!-- el mapa es el HTML que generó folium en el Colab de la S12; se muestra dentro de un iframe -->
         <iframe class="mapa" src="data/mapa_s12.html" title="Mapa con los lugares de nacimiento de Sergio Pérez y Felipe Massa" loading="lazy"></iframe>
         <p class="interp">Cada marcador está en la ciudad natal del piloto (Guadalajara y São Paulo). El popup va de lo más importante a lo secundario: el nombre en un título, la escudería en cursiva, la foto con el uniforme del equipo y el puntaje total de 2016 en negrita —101 puntos Pérez, 53 Massa—, que es el dato calculado en la tarea. Los colores del marcador se acercan a los de cada escudería: rosado para Force India y azul para Williams.</p>
       </div>
     </div>
   </section>
 
+  <!-- ===== 04 · PROYECTO FINAL: HUGO ===== el problema, los cuatro pilares del pensamiento computacional y el algoritmo paso a paso -->
   <section class="sec" id="hugo">
     <div class="rot"><span class="n">04</span>Proyecto final · Hugo</div>
     <div class="cont">
@@ -242,7 +257,9 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
         <div><b>Algoritmo</b><p>Con ese número decido foco o descanso, lleno el bloque y ordeno.</p></div>
       </div>
 
+      <!-- los 8 pasos se arman con build.py a partir del notebook de Hugo: código y salida tal cual salieron en Colab -->
 
+<!-- paso 01 · Los datos: una fila por canción (Abstracción) -->
 <article class="paso">
   <div class="meta"><span class="num">01</span><span class="pilar">Abstracción</span></div>
   <div class="cuerpo">
@@ -406,6 +423,7 @@ df</code></pre></details>
     
   </div>
 </article>
+<!-- paso 02 · Cuánta música hay (Exploración) -->
 <article class="paso">
   <div class="meta"><span class="num">02</span><span class="pilar">Exploración</span></div>
   <div class="cuerpo">
@@ -493,6 +511,7 @@ df_resumen</code></pre></details>
     
   </div>
 </article>
+<!-- paso 03 · Ver los datos (Patrones) -->
 <article class="paso">
   <div class="meta"><span class="num">03</span><span class="pilar">Patrones</span></div>
   <div class="cuerpo">
@@ -521,6 +540,7 @@ plt.show()</code></pre></details>
     
   </div>
 </article>
+<!-- paso 04 · Energía y ánimo: de muchos datos a dos números (Abstracción) -->
 <article class="paso">
   <div class="meta"><span class="num">04</span><span class="pilar">Abstracción</span></div>
   <div class="cuerpo">
@@ -668,6 +688,7 @@ df[[&quot;titulo&quot;, &quot;album&quot;, &quot;bpm&quot;, &quot;rms&quot;, &qu
     
   </div>
 </article>
+<!-- paso 05 · ¿Foco o descanso? (Algoritmo) -->
 <article class="paso">
   <div class="meta"><span class="num">05</span><span class="pilar">Algoritmo</span></div>
   <div class="cuerpo">
@@ -711,6 +732,7 @@ before midnight: 6 de foco y 2 de descanso</pre><figcaption>Salida original · C
     
   </div>
 </article>
+<!-- paso 06 · Armar la playlist: un problema tipo mochila (Algoritmo) -->
 <article class="paso">
   <div class="meta"><span class="num">06</span><span class="pilar">Algoritmo</span></div>
   <div class="cuerpo">
@@ -827,6 +849,7 @@ suma 24.94 min de 25 → diferencia -4 s</pre><figcaption>Salida original · Col
     
   </div>
 </article>
+<!-- paso 07 · La energía sube (Comprobación) -->
 <article class="paso">
   <div class="meta"><span class="num">07</span><span class="pilar">Comprobación</span></div>
   <div class="cuerpo">
@@ -848,6 +871,7 @@ plt.show()</code></pre></details>
     
   </div>
 </article>
+<!-- paso 08 · ¿Funciona con todos los álbumes? (Pruebas) -->
 <article class="paso">
   <div class="meta"><span class="num">08</span><span class="pilar">Pruebas</span></div>
   <div class="cuerpo">
@@ -1291,11 +1315,13 @@ df_pruebas</code></pre></details>
 </article>
 
       <h3 style="margin:34px 0 10px;font-size:15px">Pruébalo aquí mismo</h3>
+      <!-- Hugo funcionando dentro del blog -->
       <iframe class="app" src="https://hugo-pomodoro.vercel.app" title="Hugo, pomodoro con playlist" loading="lazy" allow="autoplay"></iframe>
       <figcaption>Hugo funcionando dentro del blog. Para la experiencia completa, ábrelo en su propia pestaña.</figcaption>
     </div>
   </section>
 
+  <!-- ===== 05 · COLABS ===== enlaces a cada notebook -->
   <section class="sec" id="colabs">
     <div class="rot"><span class="n">05</span>Colabs</div>
     <div class="cont">
@@ -1312,12 +1338,15 @@ df_pruebas</code></pre></details>
   <footer class="mono"><span>john.py · John Rosales</span><span>Pensamiento Computacional para Comunicaciones · PUCP 2026-2</span></footer>
 </main>
 
+<!-- ===== JAVASCRIPT ===== -->
 <script>
 // videos: arrancan solos y en silencio cuando aparecen en pantalla, se pausan al salir; solo uno suena a la vez
 const vids = [...document.querySelectorAll('.video')];
+// silencia todos los videos menos el que se está escuchando
 function silenciarOtros(actual){
   vids.forEach(v=>{ if(v!==actual){ const el=v.querySelector('video'), b=v.querySelector('.sonido'); el.muted=true; b.textContent='Activar sonido'; b.setAttribute('aria-pressed','false'); } });
 }
+// botón de sonido: si estaba en silencio lo activa (y silencia a los demás); si no, lo silencia
 vids.forEach(v=>{
   const el=v.querySelector('video'), b=v.querySelector('.sonido');
   b.addEventListener('click',()=>{
@@ -1325,6 +1354,7 @@ vids.forEach(v=>{
     else{ el.muted=true; b.textContent='Activar sonido'; b.setAttribute('aria-pressed','false'); }
   });
 });
+// IntersectionObserver avisa cuando un video entra o sale de la pantalla: entra = play, sale = pausa
 const io = new IntersectionObserver(es=>es.forEach(e=>{
   const el=e.target;
   if(e.isIntersecting){ el.preload='auto'; el.play().catch(()=>{}); }
