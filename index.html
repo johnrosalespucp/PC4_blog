@@ -38,7 +38,8 @@ nav.top .links a:hover,nav.top .links a.on{color:var(--ink)}
 .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:7px 0;border-bottom:1px solid var(--linea);color:var(--gris)}
 /* portada (hero): titular grande con imágenes dentro del texto y la "selección" azul de fondo */
 .hero{padding:38px 0 10px}
-.hero .lbl{color:#555;margin-bottom:8px}
+.hero .coment{margin:0 0 14px;color:#8a8a8a;font-size:13px;line-height:1.6}
+.hero .coment span{display:block;padding-left:2ch;text-indent:-2ch}  /* si la línea se parte, sigue alineada después del # */
 .hero h1{margin:0;font:500 clamp(40px,6.2vw,80px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.035em}
 .hero h1 sup{font:12px/0 'Space Mono',monospace;letter-spacing:0;vertical-align:3.3em}
 .hero h1 img{display:inline-block;height:.72em;width:auto;vertical-align:-.06em;margin:0 .04em}
@@ -144,7 +145,8 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
 <main class="wrap" id="inicio">
   <!-- ===== PORTADA ===== -->
   <header class="hero">
-    <div class="lbl">john.py — blog del curso</div>
+    <!-- comentario tipo python sobre el titular: la idea con la que cierro el curso -->
+    <p class="coment mono"><span># Hoy más que nunca las ciencias y artes de la comunicación son más ciencias que artes.</span><span># Hoy más que nunca la ingeniería de sistemas es más ingenio que unos y ceros.</span></p>
     <h1>Un semestre <mark><i class="cur ini" aria-hidden="true"></i>enamorándome de nuevo<i class="cur fin" aria-hidden="true"></i></mark> del <span style="font-family:'Space Mono',monospace;font-size:.82em;letter-spacing:-.06em">"hola,&nbsp;mundo"</span><sup>1)</sup> <img src="img/helado-de-lucuma.webp" alt=""> limpiando datos<sup>2)</sup> <img class="graf" src="img/s11_pie.png" alt=""> dibujando gráficos<sup>3)</sup> <img class="graf" src="img/hugo_curva.png" alt=""> y armando un pomodoro<sup>4)</sup> <img src="img/hugo-giro.webp" alt="Hugo"></h1>
     <div class="mas">y más…</div>
     <!-- notas al pie: cada número del titular lleva a su sección -->
@@ -176,7 +178,6 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;display:flex;justify-
       <p>Cada práctica sumó una capa: limpiar un texto literario, interpretar resultados deportivos, ubicar datos en un mapa. El proyecto final juntó todo en un producto concreto, Hugo, donde la lógica está al servicio de la experiencia del usuario.</p>
       <p>Fue igual de interesante verlo desde afuera: observar cómo personas que buscarán un lugar en el marketing, la publicidad o el audiovisual nacional abordan la programación, incluso la más básica, y cómo reaccionan ante ella.</p>
       <p>Me llevo algo que ya sabía, pero que pude ver más a detalle: hoy el arte y el software van cada vez más de la mano. Se complementan, y saber moverse entre ambos mundos permite ir un paso adelante y abrir puertas más grandes. Es adaptación.</p>
-      <p>Hoy más que nunca las ciencias y artes de la comunicación son más ciencias que artes. Hoy más que nunca la ingeniería de sistemas es más ingenio que unos y ceros.</p>
       <h3 style="margin:30px 0 10px;font-size:15px">PC1 · video</h3>
       <div class="video"><video src="media/pc1.mp4" poster="img/pc1_poster.jpg" controls muted playsinline preload="none" aria-label="Video de la PC1"></video></div>
       <figcaption>PC1 — video de la primera práctica calificada.</figcaption>
